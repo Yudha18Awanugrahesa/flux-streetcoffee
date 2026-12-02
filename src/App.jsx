@@ -1470,7 +1470,7 @@ export default function App() {
           <div className="animate-street-convoy absolute bottom-2 sm:bottom-2.5 left-full w-max flex items-end gap-6 sm:gap-12 will-change-transform">
             <div className="relative shrink-0 flex items-center">
               <img
-                src="/image/Ilustrasi Khas FKUX/bajaj-flux.png"
+                src="/image/Ilustrasi Khas FLUX/bajaj-flux.png"
                 alt="Bajaj FLUX Coffee"
                 className="h-15 sm:h-24 w-auto object-contain animate-bajaj-rumble drop-shadow-[3px_3px_0px_rgba(18,24,166,0.25)]"
               />
@@ -1486,7 +1486,7 @@ export default function App() {
 
             <div className="relative shrink-0 flex items-center">
               <img
-                src="/image/Ilustrasi Khas FKUX/flux-lari.png"
+                src="/image/Ilustrasi Khas FLUX/flux-lari.png"
                 alt="Maskot FLUX Mengejar Bajaj"
                 className="h-12 sm:h-20 w-auto object-contain animate-flux-pursuit drop-shadow-[3px_3px_0px_rgba(18,24,166,0.25)]"
               />
@@ -1501,7 +1501,7 @@ export default function App() {
 
             <div className="relative shrink-0 flex items-center">
               <img
-                src="/image/Ilustrasi Khas FKUX/sepeda-kalcer-flux.png"
+                src="/image/Ilustrasi Khas FLUX/sepeda-kalcer-flux.png"
                 alt="Sepeda Kalcer FLUX"
                 className="h-15 sm:h-24 w-auto object-contain animate-bike-pursuit"
               />
@@ -1516,7 +1516,7 @@ export default function App() {
 
             <div className="relative shrink-0 flex items-center">
               <img
-                src="/image/Ilustrasi Khas FKUX/motor-custom-flux.png"
+                src="/image/Ilustrasi Khas FLUX/motor-custom-flux.png"
                 alt="Motor Custom FLUX"
                 className="h-15 sm:h-24 w-auto object-contain animate-moto-pursuit"
               />
@@ -1652,7 +1652,7 @@ export default function App() {
                   </span>
                 </div>
                 <img
-                  src="/image/Ilustrasi Khas FKUX/stand-banner-flux.png"
+                  src="/image/Ilustrasi Khas FLUX/stand-banner-flux.png"
                   alt="Stand Banner FLUX Coffee"
                   className="h-12 sm:h-14 w-auto object-contain shrink-0"
                 />
@@ -1698,7 +1698,7 @@ export default function App() {
                   In Every Motion Flux Get A Notion
                 </span>
                 <img
-                  src="/image/Ilustrasi Khas FKUX/bajaj-flux.png"
+                  src="/image/Ilustrasi Khas FLUX/bajaj-flux.png"
                   alt="Bajaj FLUX Coffee"
                   className="h-12 sm:h-14 w-auto object-contain shrink-0"
                 />
