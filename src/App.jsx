@@ -42,6 +42,79 @@ function InstagramIcon({ className = "w-4 h-4" }) {
   );
 }
 
+function FluxImage({
+  src,
+  alt,
+  className = "",
+  fallbackLabel = "FLUX",
+  ...rest
+}) {
+  const [currentSrc, setCurrentSrc] = useState(src);
+  const [fallbackIdx, setFallbackIdx] = useState(0);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+    setFallbackIdx(0);
+    setFailed(false);
+  }, [src]);
+
+  const handleError = () => {
+    const match = src.match(/^(.*?)(\.[^./?#]+)(\?.*)?$/);
+    if (!match) {
+      setFailed(true);
+      return;
+    }
+
+    const [, base, ext, query = ""] = match;
+    const candidates = [
+      ext.toLowerCase(),
+      ext.toUpperCase(),
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".PNG",
+      ".JPG",
+      ".JPEG",
+    ]
+      .filter((v, i, arr) => v !== ext && arr.indexOf(v) === i)
+      .map((candidateExt) => `${base}${candidateExt}${query}`);
+
+    if (fallbackIdx < candidates.length) {
+      const nextUrl = candidates[fallbackIdx];
+      setFallbackIdx((prev) => prev + 1);
+      setCurrentSrc(nextUrl);
+    } else {
+      setFailed(true);
+    }
+  };
+
+  if (failed) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center bg-fluxBlue text-fluxCream px-2 text-center ${className}`}
+        role="img"
+        aria-label={alt}
+      >
+        <Coffee className="w-5 h-5 text-fluxYellow mb-1 shrink-0" />
+        <span className="font-display text-[10px] font-bold tracking-wider uppercase text-fluxYellow leading-tight">
+          {fallbackLabel}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={currentSrc}
+      alt={alt}
+      onError={handleError}
+      className={className}
+      {...rest}
+    />
+  );
+}
+
 const MENU_ITEMS = [
   {
     id: 1,
@@ -87,7 +160,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Barista & Pelayanan",
     description:
       "Keseimbangan kualitas produk dan pelayanan ramah di setiap racikan.",
-    image: "/image/Event Popup/Barista.png",
+    image: "/image/Dokumentasi Operasional & Suasana/Barista.jpg",
   },
   {
     id: 3,
@@ -102,7 +175,7 @@ const DOKUMENTASI_ITEMS = [
     tag: "EVENT POP-UP",
     title: "Layout Bajaj Event",
     description: "Penataan unit bajaj untuk kebutuhan kegiatan dan kolaborasi.",
-    image: "/image/Event.png",
+    image: "/image/Hero & Unit Bajaj/Bajaj event.png",
   },
   {
     id: 5,
@@ -110,7 +183,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Suasana Nongkrong Malam",
     description:
       "Momen santai sore hingga tengah malam bersama teman di spot Cungkup.",
-    image: "/image/malam.png",
+    image: "/image/Dokumentasi Operasional & Suasana/malam.png",
   },
   {
     id: 6,
@@ -118,7 +191,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Racikan Kopi & Non-Kopi",
     description:
       "Proses penyeduhan langsung dari dalam bar bajaj dengan bahan pilihan.",
-    image: "/image/Racikan.png",
+    image: "/image/Signature Menu/Racikan.png",
   },
   {
     id: 7,
@@ -126,7 +199,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Temu & Kolaborasi",
     description:
       "Ruang terbuka untuk bertukar cerita, ide, dan karya bareng komunitas.",
-    image: "/image/Event Popup/TODEA/ABD03462.jpg",
+    image: "/image/Event Popup/TODEA GARDEN & EATERY/ABD03462.jpg",
   },
   {
     id: 8,
@@ -134,7 +207,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Sudut Jalan Yos Sudarso",
     description:
       "Kehadiran FLUX StreetCoffee yang menyatu dengan ritme jalanan Salatiga.",
-    image: "/image/Sudut-Flux.png",
+    image: "/image/Dokumentasi Operasional & Suasana/Sudut-Flux.png",
   },
 ];
 
@@ -1143,9 +1216,10 @@ export default function App() {
 
         <div className="rounded-2xl border-2 border-fluxBlue bg-white p-2 shadow-brutal-sm min-h-0 flex-1 flex items-center justify-center">
           <div className="w-full h-full rounded-xl overflow-hidden border border-fluxBlue bg-fluxCream">
-            <img
+            <FluxImage
               src="/image/Ilustrasi Khas FKUX/gabungan-elemen.png"
               alt="Ilustrasi Gabungan Elemen FLUX Coffee"
+              fallbackLabel="FLUX ELEMENT"
               className="w-full h-full object-cover"
             />
           </div>
@@ -1263,9 +1337,10 @@ export default function App() {
             aria-label={`Perbesar foto ${photo.caption}`}
           >
             <div className="relative w-full h-full rounded-lg overflow-hidden bg-fluxBlue/10">
-              <img
+              <FluxImage
                 src={photo.src}
                 alt={photo.caption}
+                fallbackLabel={photo.badge}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <span className="absolute top-1.5 left-1.5 bg-fluxYellow text-fluxBlue font-display text-[10px] font-bold px-1.5 py-0.5 rounded border border-fluxBlue leading-none">
@@ -1291,21 +1366,22 @@ export default function App() {
   return (
     <div className="min-h-screen overflow-x-clip flex flex-col font-sans selection:bg-fluxYellow selection:text-fluxBlue">
       {/* Top Checkered Strip */}
-      <div className="h-3.5 sm:h-5 w-full checkered-red border-b-3 sm:border-b-4 border-fluxBlue" />
+      <div className="h-3 sm:h-5 w-full checkered-red border-b-3 sm:border-b-4 border-fluxBlue" />
 
       {/* Navbar */}
       <header className="sticky top-0 z-50 bg-fluxCream/95 backdrop-blur border-b-3 sm:border-b-4 border-fluxBlue">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-15 sm:h-20 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
-            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue bg-[#E5E5E5] overflow-hidden shadow-brutal-sm flex items-center justify-center shrink-0">
-              <img
+            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue bg-[#E5E5E5] overflow-hidden shadow-brutal-sm flex items-center justify-center shrink-0">
+              <FluxImage
                 src="/image/Logo & Identitas/Logo Flux.png"
                 alt="FLUX Coffee Logo"
+                fallbackLabel="FLUX"
                 className="w-full h-full object-contain scale-110 mix-blend-multiply"
               />
             </div>
             <div>
-              <span className="font-display text-xl sm:text-2xl font-bold tracking-wide text-fluxRed block leading-none">
+              <span className="font-display text-lg sm:text-2xl font-bold tracking-wide text-fluxRed block leading-none">
                 FLUX
               </span>
               <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-fluxBlue">
@@ -1349,7 +1425,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl border-2 border-fluxBlue bg-fluxYellow shadow-brutal-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+            className="md:hidden p-2 rounded-xl border-2 border-fluxBlue bg-fluxYellow shadow-brutal-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? (
@@ -1362,7 +1438,7 @@ export default function App() {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-fluxCream border-b-4 border-fluxBlue px-4 py-4 space-y-3 font-bold text-sm uppercase">
+          <div className="md:hidden bg-fluxCream border-b-4 border-fluxBlue px-4 py-4 space-y-2.5 font-bold text-sm uppercase">
             <a
               href="#about"
               onClick={() => setMobileMenuOpen(false)}
@@ -1391,15 +1467,26 @@ export default function App() {
             >
               Kontak & Spot
             </a>
-            <a
-              href="https://instagram.com/flux.streetcoffee"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-fluxRed text-white px-4 py-2 rounded-xl border-2 border-fluxBlue text-xs"
-            >
-              <InstagramIcon className="w-4 h-4" />
-              Follow flux.streetcoffee
-            </a>
+            <div className="pt-1.5 flex flex-wrap gap-2">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-fluxYellow text-fluxBlue px-3.5 py-2 rounded-xl border-2 border-fluxBlue text-xs"
+              >
+                <MessageCircle className="w-4 h-4 text-fluxRed" />
+                WhatsApp
+              </a>
+              <a
+                href="https://instagram.com/flux.streetcoffee"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-fluxRed text-white px-3.5 py-2 rounded-xl border-2 border-fluxBlue text-xs"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                @flux.streetcoffee
+              </a>
+            </div>
           </div>
         )}
       </header>
@@ -1408,16 +1495,17 @@ export default function App() {
       <section className="bg-paper-texture border-b-3 sm:border-b-4 border-fluxBlue pt-5 pb-6 sm:py-14 px-4 sm:px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-5 sm:gap-10 items-center">
           <div className="order-first lg:order-last lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[280px] sm:max-w-sm bg-fluxRed rounded-2xl sm:rounded-3xl border-3 sm:border-4 border-fluxBlue p-3 sm:p-5 shadow-brutal sm:rotate-1 sm:hover:rotate-0 transition-transform">
+            <div className="relative w-full max-w-[260px] sm:max-w-sm bg-fluxRed rounded-2xl sm:rounded-3xl border-3 sm:border-4 border-fluxBlue p-3 sm:p-5 shadow-brutal sm:rotate-1 sm:hover:rotate-0 transition-transform">
               <div className="absolute -top-3 right-2 sm:-top-5 sm:-right-4 bg-fluxYellow text-fluxBlue font-display font-bold text-[10px] sm:text-sm px-3 sm:px-4 py-1 sm:py-2 rounded-full border-2 sm:border-3 border-fluxBlue rotate-6 sm:rotate-12 shadow-brutal-sm z-10">
                 EST. 15 MEI 2026
               </div>
 
               <div className="bg-[#E5E5E5] rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue p-3 sm:p-5 flex flex-col items-center text-center">
-                <img
+                <FluxImage
                   src="/image/Logo & Identitas/Logo Flux.png"
                   alt="Logo FLUX Coffee"
-                  className="w-28 h-28 sm:w-52 sm:h-52 object-contain"
+                  fallbackLabel="FLUX COFFEE"
+                  className="w-26 h-26 sm:w-52 sm:h-52 object-contain"
                 />
                 <div className="mt-2 bg-fluxCream w-full py-2 px-3 sm:py-2.5 sm:px-4 rounded-lg sm:rounded-xl border-2 border-fluxBlue">
                   <p className="font-display text-sm sm:text-xl font-bold text-fluxRed tracking-wide leading-none">
@@ -1437,7 +1525,7 @@ export default function App() {
               Bajaj Street Coffee • Salatiga
             </div>
 
-            <h1 className="font-display text-[30px] sm:text-6xl lg:text-7xl font-bold leading-[1.06] text-fluxBlue">
+            <h1 className="font-display text-[28px] sm:text-6xl lg:text-7xl font-bold leading-[1.06] text-fluxBlue">
               IN EVERY <span className="text-fluxRed">MOTION</span>
               <br />
               FLUX GET A{" "}
@@ -1469,9 +1557,10 @@ export default function App() {
         <div className="relative h-22 sm:h-32 w-full">
           <div className="animate-street-convoy absolute bottom-2 sm:bottom-2.5 left-full w-max flex items-end gap-6 sm:gap-12 will-change-transform">
             <div className="relative shrink-0 flex items-center">
-              <img
+              <FluxImage
                 src="/image/Ilustrasi Khas FKUX/bajaj-flux.png"
                 alt="Bajaj FLUX Coffee"
+                fallbackLabel="BAJAJ"
                 className="h-15 sm:h-24 w-auto object-contain animate-bajaj-rumble drop-shadow-[3px_3px_0px_rgba(18,24,166,0.25)]"
               />
               <div
@@ -1485,9 +1574,10 @@ export default function App() {
             </div>
 
             <div className="relative shrink-0 flex items-center">
-              <img
+              <FluxImage
                 src="/image/Ilustrasi Khas FKUX/flux-lari.png"
                 alt="Maskot FLUX Mengejar Bajaj"
+                fallbackLabel="FLUX"
                 className="h-12 sm:h-20 w-auto object-contain animate-flux-pursuit drop-shadow-[3px_3px_0px_rgba(18,24,166,0.25)]"
               />
               <div
@@ -1500,9 +1590,10 @@ export default function App() {
             </div>
 
             <div className="relative shrink-0 flex items-center">
-              <img
+              <FluxImage
                 src="/image/Ilustrasi Khas FKUX/sepeda-kalcer-flux.png"
                 alt="Sepeda Kalcer FLUX"
+                fallbackLabel="BIKE"
                 className="h-15 sm:h-24 w-auto object-contain animate-bike-pursuit"
               />
               <div
@@ -1515,9 +1606,10 @@ export default function App() {
             </div>
 
             <div className="relative shrink-0 flex items-center">
-              <img
+              <FluxImage
                 src="/image/Ilustrasi Khas FKUX/motor-custom-flux.png"
                 alt="Motor Custom FLUX"
+                fallbackLabel="MOTO"
                 className="h-15 sm:h-24 w-auto object-contain animate-moto-pursuit"
               />
               <div
@@ -1537,10 +1629,10 @@ export default function App() {
       </div>
 
       {/* Running Marquee */}
-      <div className="bg-fluxBlue text-fluxYellow border-b-3 sm:border-b-4 border-fluxBlue py-2.5 sm:py-3 overflow-hidden font-display text-sm sm:text-lg tracking-wider uppercase">
-        <div className="animate-marquee gap-6 sm:gap-8">
+      <div className="bg-fluxBlue text-fluxYellow border-b-3 sm:border-b-4 border-fluxBlue py-2 sm:py-3 overflow-hidden font-display text-xs sm:text-lg tracking-wider uppercase">
+        <div className="animate-marquee gap-5 sm:gap-8">
           {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="inline-flex items-center gap-5 sm:gap-6">
+            <span key={i} className="inline-flex items-center gap-4 sm:gap-6">
               <span>IN EVERY MOTION FLUX GET A NOTION</span>
               <span className="text-fluxRed">★</span>
               <span>FLUX COFFEE SALATIGA</span>
@@ -1550,14 +1642,14 @@ export default function App() {
         </div>
       </div>
 
-      {/* About & Story Section (Full Page Viewport) */}
+      {/* About & Story Section */}
       <section
         id="about"
-        className="bg-paper-texture min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex items-center py-4 sm:py-6 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue scroll-mt-16 sm:scroll-mt-20"
+        className="bg-paper-texture min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex items-center py-6 pb-14 sm:py-6 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue scroll-mt-16 sm:scroll-mt-20"
       >
         <div className="w-full max-w-6xl mx-auto space-y-3.5 sm:space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
               <div className="self-start sm:self-auto shrink-0 bg-fluxBlue text-fluxYellow font-display font-bold text-xs sm:text-sm uppercase tracking-widest px-3.5 sm:px-4 py-2 rounded-2xl border-3 border-fluxBlue shadow-brutal-sm leading-tight">
                 <span className="flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-fluxRed shrink-0" />
@@ -1586,7 +1678,7 @@ export default function App() {
             </div>
 
             <div className="flex flex-col items-start lg:items-end shrink-0">
-              <div className="inline-flex items-center gap-2 bg-fluxCream px-3.5 py-1.5 rounded-full border-2 sm:border-3 border-fluxBlue shadow-brutal-sm text-xs font-bold text-fluxBlue">
+              <div className="inline-flex items-center gap-2 bg-fluxCream px-3.5 py-1.5 rounded-full border-2 sm:border-3 border-fluxBlue shadow-brutal-sm text-[11px] sm:text-xs font-bold text-fluxBlue">
                 <span className="w-2 h-2 rounded-full bg-fluxRed inline-block" />
                 Est. 15 Mei 2026 • Salatiga • 16.00 – 00.00
               </div>
@@ -1599,12 +1691,12 @@ export default function App() {
             </span>
 
             <div className="bg-fluxCream rounded-2xl sm:rounded-3xl border-3 sm:border-4 border-fluxBlue px-4 pt-5 pb-3.5 sm:px-6 sm:pt-6 sm:pb-4 shadow-brutal relative overflow-hidden">
-              <Sparkles
-                aria-hidden="true"
-                className="w-4 h-4 text-fluxBlue/60 absolute top-4 left-4"
-              />
               <div className="max-w-3xl mx-auto text-center">
-                <h3 className="font-display text-base sm:text-xl lg:text-[22px] font-bold text-fluxBlue leading-snug uppercase tracking-wide">
+                <h3 className="font-display text-sm sm:text-xl lg:text-[22px] font-bold text-fluxBlue leading-snug uppercase tracking-wide">
+                  <Sparkles
+                    aria-hidden="true"
+                    className="inline-block w-4 h-4 sm:w-5 sm:h-5 text-fluxRed mr-1.5 -mt-0.5 align-middle"
+                  />
                   FLUX BERARTI MENGALIR—ENERGI UNTUK BERADAPTASI DI SETIAP
                   PERUBAHAN.
                 </h3>
@@ -1628,7 +1720,7 @@ export default function App() {
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-fluxBlue mb-2 leading-tight">
+                <h3 className="font-display text-lg sm:text-2xl font-bold text-fluxBlue mb-2 leading-tight">
                   Street Coffee Bajaj di Kota Salatiga
                 </h3>
 
@@ -1651,10 +1743,11 @@ export default function App() {
                     Profesional & Kreator
                   </span>
                 </div>
-                <img
+                <FluxImage
                   src="/image/Ilustrasi Khas FKUX/stand-banner-flux.png"
                   alt="Stand Banner FLUX Coffee"
-                  className="h-12 sm:h-14 w-auto object-contain shrink-0"
+                  fallbackLabel="STAND"
+                  className="h-11 sm:h-14 w-auto object-contain shrink-0"
                 />
               </div>
             </div>
@@ -1671,7 +1764,7 @@ export default function App() {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-fluxBlue leading-tight">
+                  <h3 className="font-display text-lg sm:text-2xl font-bold text-fluxBlue leading-tight">
                     Produk & Pelayanan Utama
                   </h3>
                   <Sparkles
@@ -1694,13 +1787,14 @@ export default function App() {
               </div>
 
               <div className="mt-3.5 pt-3 border-t-2 border-dashed border-fluxBlue/35 flex items-end justify-between gap-3">
-                <span className="font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-fluxRed bg-fluxCream px-3 py-1 rounded-full border-2 border-fluxBlue shadow-brutal-sm">
+                <span className="font-display text-[10px] sm:text-xs font-bold uppercase tracking-wider text-fluxRed bg-fluxCream px-3 py-1 rounded-full border-2 border-fluxBlue shadow-brutal-sm">
                   In Every Motion Flux Get A Notion
                 </span>
-                <img
+                <FluxImage
                   src="/image/Ilustrasi Khas FKUX/bajaj-flux.png"
                   alt="Bajaj FLUX Coffee"
-                  className="h-12 sm:h-14 w-auto object-contain shrink-0"
+                  fallbackLabel="BAJAJ"
+                  className="h-11 sm:h-14 w-auto object-contain shrink-0"
                 />
               </div>
             </div>
@@ -1710,7 +1804,7 @@ export default function App() {
             <button
               type="button"
               onClick={openDocBookCover}
-              className="inline-flex items-center justify-center gap-2 bg-fluxYellow text-fluxBlue font-display text-xs sm:text-base font-bold px-6 py-2.5 sm:py-3 rounded-2xl border-3 sm:border-4 border-fluxBlue shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:scale-98 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-fluxYellow text-fluxBlue font-display text-xs sm:text-base font-bold px-6 py-2.5 sm:py-3 rounded-2xl border-3 sm:border-4 border-fluxBlue shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:scale-98 transition-all cursor-pointer"
             >
               <Images className="w-4 h-4 sm:w-5 sm:h-5 text-fluxRed" />
               Arsip Cerita FLUX
@@ -1722,7 +1816,7 @@ export default function App() {
       {/* Menu Showcase Section */}
       <section
         id="menu"
-        className="bg-fluxRed min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex items-center py-5 sm:py-7 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue"
+        className="bg-fluxRed py-7 pb-14 sm:py-10 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue"
       >
         <div
           id="menu-drop"
@@ -1743,7 +1837,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
             {MENU_ITEMS.map((item) => (
               <div
                 key={item.id}
@@ -1752,11 +1846,12 @@ export default function App() {
                 <div>
                   <div
                     onClick={() => setSelectedPoster(item)}
-                    className="group relative aspect-[4/5] w-full rounded-xl border-2 sm:border-3 border-fluxBlue overflow-hidden mb-2.5 sm:mb-3 cursor-pointer bg-fluxBlue"
+                    className="group relative aspect-square sm:aspect-[4/5] max-h-[235px] sm:max-h-none mx-auto w-full rounded-xl border-2 sm:border-3 border-fluxBlue overflow-hidden mb-2 sm:mb-3 cursor-pointer bg-fluxBlue"
                   >
-                    <img
+                    <FluxImage
                       src={item.image}
                       alt={item.name}
+                      fallbackLabel={item.name}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     />
 
@@ -1767,7 +1862,7 @@ export default function App() {
                         setSelectedPoster(item);
                       }}
                       aria-label={`Perbesar poster ${item.name}`}
-                      className="absolute bottom-2 right-2 bg-fluxCream/95 text-fluxBlue p-1.5 sm:p-2 rounded-lg border-2 border-fluxBlue shadow-brutal-sm active:scale-95 transition-transform"
+                      className="absolute bottom-2 right-2 bg-fluxCream/95 text-fluxBlue p-1.5 sm:p-2 rounded-lg border-2 border-fluxBlue shadow-brutal-sm active:scale-95 transition-transform cursor-pointer"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
                     </button>
@@ -1779,7 +1874,7 @@ export default function App() {
                   <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-fluxBlue mt-0.5 mb-1">
                     {item.tagline}
                   </p>
-                  <p className="text-xs leading-snug text-fluxBlue/85 line-clamp-2 mb-2.5">
+                  <p className="text-xs leading-snug text-fluxBlue/85 line-clamp-2 mb-2">
                     {item.description}
                   </p>
                 </div>
@@ -1798,7 +1893,7 @@ export default function App() {
             ))}
           </div>
 
-          <div className="mt-4 sm:mt-5 flex justify-center">
+          <div className="mt-4 sm:mt-6 flex justify-center">
             <button
               type="button"
               onClick={openBookCover}
@@ -1814,9 +1909,9 @@ export default function App() {
       {/* Dokumentasi Highlight Section */}
       <section
         id="dokumentasi"
-        className="bg-paper-texture min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex items-center py-4 sm:py-5 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue scroll-mt-16 sm:scroll-mt-20"
+        className="bg-paper-texture py-7 pb-14 sm:py-10 px-4 sm:px-6 border-b-3 sm:border-b-4 border-fluxBlue scroll-mt-16 sm:scroll-mt-20"
       >
-        <div className="w-full max-w-6xl mx-auto space-y-3 sm:space-y-4">
+        <div className="w-full max-w-6xl mx-auto space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <span className="inline-block bg-fluxBlue text-fluxYellow font-display font-bold text-[10px] sm:text-xs uppercase tracking-widest px-3.5 py-1 rounded-full border-2 border-fluxBlue mb-1.5">
@@ -1830,7 +1925,7 @@ export default function App() {
             <button
               type="button"
               onClick={openDocBookCover}
-              className="self-start sm:self-auto inline-flex items-center gap-2 bg-fluxYellow text-fluxBlue font-display text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border-2 border-fluxBlue shadow-brutal-sm hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all cursor-pointer"
+              className="w-full sm:w-auto justify-center sm:justify-start inline-flex items-center gap-2 bg-fluxYellow text-fluxBlue font-display text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border-2 border-fluxBlue shadow-brutal-sm hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all cursor-pointer"
             >
               <Images className="w-4 h-4 text-fluxRed" />
               Buku Dokumentasi
@@ -1845,10 +1940,11 @@ export default function App() {
                 className="group bg-white rounded-2xl border-3 border-fluxBlue p-2.5 sm:p-3 shadow-brutal flex flex-col justify-between hover:-translate-y-0.5 transition-transform cursor-pointer"
               >
                 <div>
-                  <div className="aspect-[16/10] w-full rounded-xl border-2 border-fluxBlue overflow-hidden mb-2 bg-fluxBlue">
-                    <img
+                  <div className="aspect-[4/3] sm:aspect-[16/10] w-full rounded-xl border-2 border-fluxBlue overflow-hidden mb-2 bg-fluxBlue">
+                    <FluxImage
                       src={doc.image}
                       alt={doc.title}
+                      fallbackLabel={doc.tag}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
@@ -1873,14 +1969,14 @@ export default function App() {
       {/* Street Bar, Bisnis Info & Kontak Section */}
       <section
         id="spot"
-        className="bg-fluxBlue text-white py-12 sm:py-20 px-4 sm:px-6"
+        className="bg-fluxBlue text-white py-9 pb-14 sm:py-20 px-4 sm:px-6"
       >
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-7 sm:gap-10 items-center">
-          <div className="space-y-4 sm:space-y-5">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 sm:gap-10 items-center">
+          <div className="space-y-3.5 sm:space-y-5">
             <span className="inline-block bg-fluxYellow text-fluxBlue font-bold text-[11px] sm:text-xs uppercase tracking-widest px-3 py-1 rounded-lg">
               Informasi Bisnis & Street Bar
             </span>
-            <h2 className="font-display text-[28px] sm:text-5xl font-bold leading-tight">
+            <h2 className="font-display text-2xl sm:text-5xl font-bold leading-tight">
               MAMPIR & BERKOLABORASI DI SALATIGA.
             </h2>
             <p className="text-xs sm:text-base text-white/85 leading-relaxed">
@@ -1916,22 +2012,22 @@ export default function App() {
             </div>
           </div>
 
-          <div className="bg-fluxCream text-fluxBlue rounded-2xl sm:rounded-3xl border-3 sm:border-4 border-fluxYellow p-5 sm:p-8 shadow-[6px_6px_0px_0px_#E11D2E] sm:shadow-[8px_8px_0px_0px_#E11D2E]">
+          <div className="bg-fluxCream text-fluxBlue rounded-2xl sm:rounded-3xl border-3 sm:border-4 border-fluxYellow p-4 sm:p-8 shadow-[6px_6px_0px_0px_#E11D2E] sm:shadow-[8px_8px_0px_0px_#E11D2E]">
             <div className="flex items-center gap-3 mb-3.5 sm:mb-4">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-fluxRed text-white flex items-center justify-center border-2 border-fluxBlue shrink-0">
                 <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div>
-                <p className="font-display text-lg sm:text-xl font-bold">
+              <div className="min-w-0">
+                <p className="font-display text-base sm:text-xl font-bold truncate">
                   KONTAK & KERJA SAMA
                 </p>
-                <p className="text-[11px] sm:text-xs font-bold uppercase text-fluxBlue/70">
+                <p className="text-[11px] sm:text-xs font-bold uppercase text-fluxBlue/70 truncate">
                   62 857-2527-2734 • Fluxofjoe@gmail.com
                 </p>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm font-medium leading-relaxed mb-5 sm:mb-6">
+            <p className="text-xs sm:text-sm font-medium leading-relaxed mb-4 sm:mb-6">
               Untuk informasi kerja sama, kolaborasi, atau pertanyaan seputar
               FLUX Coffee, hubungi WhatsApp Bisnis atau email kami langsung.
             </p>
@@ -1943,14 +2039,14 @@ export default function App() {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-fluxRed text-white font-display text-sm sm:text-lg py-3 sm:py-3.5 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-fluxRed text-white font-display text-xs sm:text-lg py-3 sm:py-3.5 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
               >
                 <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                 WhatsApp: 62 857-2527-2734
                 <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
 
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
                   className="inline-flex items-center justify-center gap-1.5 bg-white text-fluxBlue font-display text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl border-2 border-fluxBlue shadow-brutal-sm hover:bg-fluxYellow transition-colors truncate"
@@ -1975,8 +2071,8 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-fluxCream text-fluxBlue py-6 sm:py-8 px-4 sm:px-6 border-t-3 sm:border-t-4 border-fluxBlue">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold text-center sm:text-left">
+      <footer className="bg-fluxCream text-fluxBlue py-5 pb-14 sm:py-8 px-4 sm:px-6 border-t-3 sm:border-t-4 border-fluxBlue">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs sm:text-sm font-bold text-center sm:text-left">
           <p>© {new Date().getFullYear()} FLUX Coffee. All rights reserved.</p>
           <p className="font-display text-fluxRed tracking-wide">
             IN EVERY MOTION FLUX GET A NOTION.
@@ -1985,7 +2081,7 @@ export default function App() {
       </footer>
 
       {/* Bottom Checkered Strip */}
-      <div className="h-3.5 sm:h-5 w-full checkered-blue border-t-3 sm:border-t-4 border-fluxBlue" />
+      <div className="h-3 sm:h-5 w-full checkered-blue border-t-3 sm:border-t-4 border-fluxBlue" />
 
       {/* Lightbox Modal untuk Foto Signature Menu */}
       {selectedPoster && (
@@ -2006,9 +2102,10 @@ export default function App() {
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            <img
+            <FluxImage
               src={selectedPoster.image}
               alt={selectedPoster.name}
+              fallbackLabel={selectedPoster.name}
               className="w-full max-h-[76vh] object-contain rounded-2xl border-2 border-fluxBlue bg-fluxCream"
             />
           </div>
@@ -2063,7 +2160,7 @@ export default function App() {
               <div
                 className={`${
                   isCoverSwinging ? "animate-hardcover-swing-open" : ""
-                } book-page-stack relative w-full min-h-[600px] md:h-[620px] lg:h-[640px] mx-auto rounded-r-3xl rounded-l-xl border-4 border-fluxBlue bg-fluxRed overflow-hidden flex`}
+                } book-page-stack relative w-full min-h-[540px] md:h-[620px] lg:h-[640px] mx-auto rounded-r-3xl rounded-l-xl border-4 border-fluxBlue bg-fluxRed overflow-hidden flex`}
               >
                 <div
                   aria-hidden="true"
@@ -2085,9 +2182,10 @@ export default function App() {
                   </span>
 
                   <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl border-3 border-fluxBlue bg-[#E5E5E5] p-3 shadow-brutal-sm flex items-center justify-center mb-5">
-                    <img
+                    <FluxImage
                       src="/image/Logo & Identitas/Logo Flux.png"
                       alt="Cover Buku FLUX Coffee"
+                      fallbackLabel="FLUX"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -2175,7 +2273,7 @@ export default function App() {
 
                   <div
                     key={currentMobileSheet.key}
-                    className={`animate-spread-reveal-in relative min-h-[600px] rounded-2xl border-4 border-fluxBlue ${
+                    className={`animate-spread-reveal-in relative min-h-[540px] rounded-2xl border-4 border-fluxBlue ${
                       currentMobileSheet.surfaceTone === "white"
                         ? "bg-white"
                         : "bg-fluxCream"
@@ -2436,7 +2534,7 @@ export default function App() {
             )}
 
             {bookStage === "backCover" && (
-              <div className="animate-spread-reveal-in book-back-stack relative w-full min-h-[600px] md:h-[620px] lg:h-[640px] mx-auto rounded-l-3xl rounded-r-xl border-4 border-fluxBlue bg-fluxBlue overflow-hidden flex">
+              <div className="animate-spread-reveal-in book-back-stack relative w-full min-h-[540px] md:h-[620px] lg:h-[640px] mx-auto rounded-l-3xl rounded-r-xl border-4 border-fluxBlue bg-fluxBlue overflow-hidden flex">
                 <div
                   aria-hidden="true"
                   className="absolute top-0 bottom-0 right-0 w-6 sm:w-8 bg-fluxRed border-l-3 border-fluxBlue flex flex-col justify-between py-6 items-center z-10"
@@ -2452,9 +2550,10 @@ export default function App() {
                   </span>
 
                   <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-3 border-fluxYellow bg-[#E5E5E5] p-3 shadow-brutal-sm flex items-center justify-center mb-5">
-                    <img
+                    <FluxImage
                       src="/image/Logo & Identitas/Logo Flux.png"
                       alt="Back Cover FLUX Coffee"
+                      fallbackLabel="FLUX"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -2572,9 +2671,10 @@ export default function App() {
                   </span>
 
                   <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-3 border-fluxBlue bg-[#E5E5E5] p-2.5 shadow-brutal-sm flex items-center justify-center mb-4">
-                    <img
+                    <FluxImage
                       src="/image/Logo & Identitas/Logo Flux.png"
                       alt="Cover Buku Dokumentasi FLUX"
+                      fallbackLabel="FLUX"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -2830,9 +2930,10 @@ export default function App() {
                   </span>
 
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-3 border-fluxYellow bg-[#E5E5E5] p-2.5 shadow-brutal-sm flex items-center justify-center mb-4">
-                    <img
+                    <FluxImage
                       src="/image/Logo & Identitas/Logo Flux.png"
                       alt="Back Cover Dokumentasi FLUX"
+                      fallbackLabel="FLUX"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -2889,9 +2990,10 @@ export default function App() {
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            <img
+            <FluxImage
               src={zoomedDocPhoto.src}
               alt={zoomedDocPhoto.caption}
+              fallbackLabel={zoomedDocPhoto.badge}
               className="w-full max-h-[72vh] object-contain rounded-2xl border-2 border-fluxBlue bg-white"
             />
 
