@@ -110,7 +110,7 @@ const DOKUMENTASI_ITEMS = [
     description:
       "Keseimbangan kualitas produk dan pelayanan ramah di setiap racikan.",
     bgTone: "#facc15",
-    image: "/image/Event Popup/Barista.png",
+    image: "/image/Event Popup/PASAR WANGI/Event.png",
   },
   {
     id: 3,
@@ -133,7 +133,7 @@ const DOKUMENTASI_ITEMS = [
     title: "Layout Bajaj Event",
     description: "Penataan unit bajaj untuk kebutuhan kegiatan dan kolaborasi.",
     bgTone: "#0f1fa8",
-    image: "/image/Event.png",
+    image: "/image/Event Popup/PASAR WANGI/S.png",
   },
   {
     id: 5,
@@ -157,7 +157,7 @@ const DOKUMENTASI_ITEMS = [
     description:
       "Proses penyeduhan langsung dari dalam bar bajaj dengan bahan pilihan.",
     bgTone: "#d9232e",
-    image: "/image/Racikan.png",
+    image: "/image/Signature Menu/Klepon.jpeg",
   },
   {
     id: 7,
@@ -169,7 +169,7 @@ const DOKUMENTASI_ITEMS = [
     description:
       "Ruang terbuka untuk bertukar cerita, ide, dan karya bareng komunitas.",
     bgTone: "#0f1fa8",
-    image: "/image/Event Popup/TODEA/ABD03462.jpg",
+    image: "/image/Event Popup/TODEA GARDEN & EATERY/F.png",
   },
   {
     id: 8,
@@ -181,7 +181,7 @@ const DOKUMENTASI_ITEMS = [
     description:
       "Kehadiran FLUX StreetCoffee yang menyatu dengan ritme jalanan Salatiga.",
     bgTone: "#facc15",
-    image: "/image/Sudut-Flux.png",
+    image: "/image/Dokumentasi Operasional & Suasana/Sudut-Flux.png",
   },
 ];
 
@@ -1544,10 +1544,10 @@ export default function App() {
               </span>
 
               <h1 className="font-display uppercase leading-[0.84] text-[64px] sm:text-[84px] lg:text-[112px] my-5">
-                <span className="block">Street</span>
-                <span className="block text-[#facc15]">Coffee</span>
+                <span className="block">FLUX</span>
+                <span className="block text-[#facc15]">STREET</span>
                 <span className="block">
-                  Flux<span className="text-outline-zine">.</span>
+                  COFFEE<span className="text-outline-zine">.</span>
                 </span>
               </h1>
 
