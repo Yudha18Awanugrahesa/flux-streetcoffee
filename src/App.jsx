@@ -143,7 +143,7 @@ const MENU_BOOK_PAGES = [
     id: "spread-coffee",
     tabTitle: "COFFEE",
     pageNumber: "01",
-    footerNote: "Jl. Yos Sudarso, Cungkup, Salatiga • 16.00 – 00.00",
+    footerNote: "In Every Motion Flux Get A Notion • FLUX Coffee",
     left: {
       badge: "COFFEE",
       heading: "COFFEE SERIES (1/2)",
@@ -277,7 +277,7 @@ const MENU_BOOK_PAGES = [
     id: "spread-klasik-espresso",
     tabTitle: "KLASIK ESPRESSO",
     pageNumber: "05",
-    footerNote: "WhatsApp: 62 857-2527-2734 • IG: @flux.streetcoffee",
+    footerNote: "In Every Motion Flux Get A Notion",
     left: {
       badge: "KLASIK ESPRESSO",
       heading: "KLASIK ESPRESSO",
@@ -374,22 +374,22 @@ const CHAPTER_1_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 1 / 4 • Kekompakan tim dan kru di balik bar FLUX.",
       photos: [
         {
-          badge: "T1",
-          path: "Dokumentasi Operasional & Suasana/Tim1.png",
+          badge: "★★★",
+          path: "Dokumentasi Operasional & Suasana/Tim1(1).png",
           caption: "Tim1.png • Team's Flux",
         },
         {
-          badge: "T2",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Tim2.png",
           caption: "Tim2.png • Team's Flux",
         },
         {
-          badge: "T3",
-          path: "Dokumentasi Operasional & Suasana/Tim3.png",
+          badge: "★★★",
+          path: "Dokumentasi Operasional & Suasana/Tim3(3).png",
           caption: "Tim3.png • Team's Flux",
         },
         {
-          badge: "T4",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Tim4.png",
           caption: "Tim4.png • Team's Flux",
         },
@@ -399,22 +399,22 @@ const CHAPTER_1_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 2 / 4 • Persiapan racikan dan ritme kerja tim.",
       photos: [
         {
-          badge: "T5",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Tim5.png",
           caption: "Tim5.png • Team's Flux",
         },
         {
-          badge: "BAR",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Barista.jpg",
           caption: "Barista.jpg • Team's Flux",
         },
         {
-          badge: "CRW",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Foto Crew.JPG",
           caption: "Foto Crew.JPG • Team's Flux",
         },
         {
-          badge: "CUP",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Foto Produk Cup dengan crew.jpg",
           caption: "Foto Produk Cup dengan crew.jpg • Team's Flux",
         },
@@ -424,22 +424,22 @@ const CHAPTER_1_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 3 / 4 • Momen santai dan kebersamaan kru FLUX.",
       photos: [
         {
-          badge: "P1",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan.PNG",
+          badge: "★★★",
+          path: "Event Popup/PASAR WANGI/PW4.png",
           caption: "Pelanggan.PNG • Team's Flux",
         },
         {
-          badge: "P2",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan (2).PNG",
+          badge: "★★★",
+          path: "Dokumentasi Operasional & Suasana/Tim3(4).png",
           caption: "Pelanggan (2).PNG • Team's Flux",
         },
         {
-          badge: "P3",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan (3).PNG",
+          badge: "★★★",
+          path: "Logo & Identitas/Logo dan Bendera Flux.png",
           caption: "Pelanggan (3).PNG • Team's Flux",
         },
         {
-          badge: "MLM",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/malam.png",
           caption: "malam.png • Team's Flux",
         },
@@ -449,22 +449,22 @@ const CHAPTER_1_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 4 / 4 • Energi gerak tim menemani tiap langkah.",
       photos: [
         {
-          badge: "ALT",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Foto Alat dan Bar.PNG",
           caption: "Foto Alat dan Bar.PNG • Team's Flux",
         },
         {
-          badge: "MNU",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Foto Menu.jpg",
           caption: "Foto Menu.jpg • Team's Flux",
         },
         {
-          badge: "SDT",
+          badge: "★★★",
           path: "Dokumentasi Operasional & Suasana/Sudut-Flux.png",
           caption: "Sudut-Flux.png • Team's Flux",
         },
         {
-          badge: "CBJ",
+          badge: "★★★",
           path: "Hero & Unit Bajaj/Foto Crew dan Bajaj.JPG",
           caption: "Foto Crew dan Bajaj.JPG • Team's Flux",
         },
@@ -481,56 +481,56 @@ const CHAPTER_2_PAGES = buildFourGridPagesForChapter({
   pages: [
     {
       subtitle:
-        "Halaman 1 / 4 • Dokumentasi Pop-Up Event Pasar Wangi & agenda kota.",
+        "Halaman 1 / 4 • Dokumentasi Pop-Up Event Pasar Wangi.",
       photos: [
-        { badge: "PW1", path: "Hero & Unit Bajaj/Bajaj event.png" },
-        { badge: "PW2", path: "Hero & Unit Bajaj/Bajaj Layout.jpg" },
+        { badge: "★★★", path: "Event Popup/PASAR WANGI/PW2.png" },
+        { badge: "★★★", path: "Event Popup/PASAR WANGI/Barista.png" },
         {
-          badge: "PW3",
-          path: "Hero & Unit Bajaj/Foto Unit saat operasional.PNG",
+          badge: "★★★",
+          path: "Event Popup/PASAR WANGI/Event.png",
         },
-        { badge: "PW4", path: "Hero & Unit Bajaj/Foto Unit.PNG" },
+        { badge: "★★★", path: "Event Popup/PASAR WANGI/PW5.png" },
       ],
     },
     {
       subtitle:
-        "Halaman 2 / 4 • Dokumentasi Pop-Up Event Warung Kinasih, Tepi Kota Coffee.",
+        "Halaman 2 / 4 • Dokumentasi Pop-Up Event Warung Kinasih.",
       photos: [
-        { badge: "WK1", path: "Hero & Unit Bajaj/Foto unitt.PNG" },
-        { badge: "WK2", path: "Hero & Unit Bajaj/Foto unitt (2).PNG" },
-        { badge: "TK1", path: "Hero & Unit Bajaj/Unit lagii.PNG" },
-        { badge: "TK2", path: "Hero & Unit Bajaj/W.png" },
+        { badge: "★★★", path: "Event Popup/WARUNG KINASIH/C.png" },
+        { badge: "★★★", path: "Event Popup/WARUNG KINASIH/A.png" },
+        { badge: "★★★", path: "Event Popup/WARUNG KINASIH/B.png" },
+        { badge: "★★★", path: "Event Popup/WARUNG KINASIH/D.png" },
       ],
     },
     {
       subtitle:
-        "Halaman 3 / 4 • Dokumentasi Pop-Up Event Panarama Resort & Pardis Barber Shop.",
+        "Halaman 3 / 4 • Dokumentasi Pop-Up Event Pardis Barber Shop.",
       photos: [
-        { badge: "PR1", path: "Hero & Unit Bajaj/X.png" },
-        { badge: "PR2", path: "Hero & Unit Bajaj/Y.png" },
-        { badge: "PB1", path: "Logo & Identitas/Logo dan Bendera Flux.JPG" },
-        { badge: "PB2", path: "Logo & Identitas/CUP-FLUX.png" },
+        { badge: "★★★", path: "Event Popup/PARDIS BARBERSHOP/B.png" },
+        { badge: "★★★", path: "Event Popup/PARDIS BARBERSHOP/A.png" },
+        { badge: "★★★", path: "Event Popup/PARDIS BARBERSHOP/D.png" },
+        { badge: "★★★", path: "Event Popup/PARDIS BARBERSHOP/C.png" },
       ],
     },
     {
       subtitle:
-        "Halaman 4 / 4 • Dokumentasi Pop-Up Event TODEA GARDEN & Gedung Sinode.",
+        "Halaman 4 / 4 • Dokumentasi Pop-Up Event TODEA GARDEN.",
       photos: [
         {
-          badge: "TD1",
-          path: "Dokumentasi Operasional & Suasana/Foto Produk Cup dengan crew.jpg",
+          badge: "★★★",
+          path: "Event Popup/TODEA GARDEN & EATERY/A.png",
         },
         {
-          badge: "TD2",
-          path: "Dokumentasi Operasional & Suasana/Foto Crew.JPG",
+          badge: "★★★",
+          path: "Event Popup/TODEA GARDEN & EATERY/K.png",
         },
         {
-          badge: "TD3",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan.PNG",
+          badge: "★★★",
+          path: "Event Popup/TODEA GARDEN & EATERY/B.png",
         },
         {
-          badge: "TD4",
-          path: "Dokumentasi Operasional & Suasana/Sudut-Flux.png",
+          badge: "★★★",
+          path: "Event Popup/TODEA GARDEN & EATERY/I.png",
         },
       ],
     },
@@ -547,18 +547,18 @@ const CHAPTER_3_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 1 / 4 • Perayaan Halloween.",
       photos: [
         {
-          badge: "HW1",
+          badge: "★★★",
           path: "Hero & Unit Bajaj/Layout Bajaj Event Halloween.jpeg",
           caption: "Layout Bajaj Event Halloween.jpeg • Halloween",
         },
-        { badge: "HW2", path: "Dokumentasi Operasional & Suasana/malam.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
         {
-          badge: "HW3",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan (2).PNG",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
         {
-          badge: "HW4",
-          path: "Dokumentasi Operasional & Suasana/Pelanggan (3).PNG",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
       ],
     },
@@ -566,24 +566,24 @@ const CHAPTER_3_PAGES = buildFourGridPagesForChapter({
       subtitle:
         "Halaman 2 / 4 • Suasana liburan dan hangatnya pertemuan di bar.",
       photos: [
-        { badge: "HL1", path: "Dokumentasi Operasional & Suasana/Tim1.png" },
-        { badge: "HL2", path: "Dokumentasi Operasional & Suasana/Tim3.png" },
-        { badge: "HL3", path: "Dokumentasi Operasional & Suasana/Barista.jpg" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
         {
-          badge: "HL4",
-          path: "Dokumentasi Operasional & Suasana/Foto Alat dan Bar.PNG",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
       ],
     },
     {
       subtitle: "Halaman 3 / 4 • Potongan perayaan dan momen spesial FLUX.",
       photos: [
-        { badge: "SP1", path: "Dokumentasi Operasional & Suasana/Tim2.png" },
-        { badge: "SP2", path: "Dokumentasi Operasional & Suasana/Tim4.png" },
-        { badge: "SP3", path: "Dokumentasi Operasional & Suasana/Tim5.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
         {
-          badge: "SP4",
-          path: "Dokumentasi Operasional & Suasana/Foto Menu.jpg",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
       ],
     },
@@ -591,14 +591,14 @@ const CHAPTER_3_PAGES = buildFourGridPagesForChapter({
       subtitle: "Halaman 4 / 4 • Arsip perayaan penutup chapter dokumentasi.",
       photos: [
         {
-          badge: "ED1",
-          path: "Hero & Unit Bajaj/Foto Unit saat operasional.PNG",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
-        { badge: "ED2", path: "Hero & Unit Bajaj/Foto Unit.PNG" },
-        { badge: "ED3", path: "Hero & Unit Bajaj/Foto Crew dan Bajaj.JPG" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
+        { badge: "★★★", path: "Ilustrasi Khas FLUX/bajaj-flux.png" },
         {
-          badge: "ED4",
-          path: "Dokumentasi Operasional & Suasana/Sudut-Flux.png",
+          badge: "★★★",
+          path: "Ilustrasi Khas FLUX/bajaj-flux.png",
         },
       ],
     },
@@ -1144,7 +1144,7 @@ export default function App() {
         <div className="rounded-2xl border-2 border-fluxBlue bg-white p-2 shadow-brutal-sm min-h-0 flex-1 flex items-center justify-center">
           <div className="w-full h-full rounded-xl overflow-hidden border border-fluxBlue bg-fluxCream">
             <img
-              src="/image/Ilustrasi Khas FKUX/gabungan-elemen.png"
+              src="/image/Ilustrasi Khas FLUX/gabungan-elemen.png"
               alt="Ilustrasi Gabungan Elemen FLUX Coffee"
               className="w-full h-full object-cover"
             />
@@ -1207,7 +1207,7 @@ export default function App() {
                 </p>
               </div>
               <span className="shrink-0 font-display text-[11px] font-bold text-fluxBlue bg-fluxCream px-2.5 py-1 rounded-lg border border-fluxBlue">
-                4 HAL
+                ⭐
               </span>
             </button>
           ))}
@@ -1299,7 +1299,7 @@ export default function App() {
           <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
             <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-fluxBlue bg-[#E5E5E5] overflow-hidden shadow-brutal-sm flex items-center justify-center shrink-0">
               <img
-                src="/image/Logo & Identitas/Logo Flux.png"
+                src="/image/Logo & Identitas/Logo-Flux.png"
                 alt="FLUX Coffee Logo"
                 className="w-full h-full object-contain scale-110 mix-blend-multiply"
               />
@@ -2054,7 +2054,7 @@ export default function App() {
               type="button"
               onClick={closeFullMenuBook}
               className="absolute -top-3.5 -right-2 sm:-right-3.5 z-40 bg-fluxRed text-white p-2 rounded-full border-3 border-fluxBlue shadow-brutal-sm active:scale-95 transition-transform cursor-pointer"
-              aria-label="Tutup buku menu lengkap"
+              aria-label="Tutup buku menu"
             >
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
@@ -2081,12 +2081,12 @@ export default function App() {
 
                 <div className="flex-1 pl-9 sm:pl-12 pr-5 sm:pr-7 py-6 sm:py-8 flex flex-col items-center justify-center text-center bg-fluxRed">
                   <span className="inline-block bg-fluxYellow text-fluxBlue font-display text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full border-2 border-fluxBlue shadow-brutal-sm mb-5">
-                    FLUX COFFEE • SALATIGA
+                    FLUX STREET.COFFEE
                   </span>
 
                   <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl border-3 border-fluxBlue bg-[#E5E5E5] p-3 shadow-brutal-sm flex items-center justify-center mb-5">
                     <img
-                      src="/image/Logo & Identitas/Logo Flux.png"
+                      src="/image/Ilustrasi Khas FLUX/flux-lari.png"
                       alt="Cover Buku FLUX Coffee"
                       className="w-full h-full object-contain"
                     />
@@ -2096,8 +2096,8 @@ export default function App() {
                     FLUX MENU BOOK
                   </h3>
                   <p className="text-xs sm:text-sm font-bold text-fluxCream mt-3 max-w-[270px] leading-relaxed">
-                    Daftar menu lengkap FLUX Coffee: Coffee, Non Coffee,
-                    Refreshment, Tea Based & Klasik Espresso.
+                    Daftar menu FLUX Street.Coffee
+                    Coffee, Non Coffee, Refreshment, Tea Based & Klasik Espresso.
                   </p>
 
                   <button
@@ -2453,7 +2453,7 @@ export default function App() {
 
                   <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-3 border-fluxYellow bg-[#E5E5E5] p-3 shadow-brutal-sm flex items-center justify-center mb-5">
                     <img
-                      src="/image/Logo & Identitas/Logo Flux.png"
+                      src="/image/Logo & Identitas/bajaj-flux.png"
                       alt="Back Cover FLUX Coffee"
                       className="w-full h-full object-contain"
                     />
@@ -2568,7 +2568,7 @@ export default function App() {
 
                 <div className="flex-1 pl-9 sm:pl-12 pr-5 sm:pr-7 py-6 sm:py-8 flex flex-col items-center justify-center text-center bg-fluxRed">
                   <span className="inline-block bg-fluxYellow text-fluxBlue font-display text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full border-2 border-fluxBlue shadow-brutal-sm mb-4">
-                    DOCUMENTARY ARCHIVE • A–X
+                    DOCUMENTARY ARCHIVE
                   </span>
 
                   <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-3 border-fluxBlue bg-[#E5E5E5] p-2.5 shadow-brutal-sm flex items-center justify-center mb-4">
