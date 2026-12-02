@@ -37,6 +37,11 @@ html {
   background-size: 28px 28px;
 }
 
+.doc-ribbon-checker {
+  background-image: repeating-conic-gradient(#1218a6 0% 25%, #faf8f5 0% 50%);
+  background-size: 14px 14px;
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -186,7 +191,7 @@ html {
 }
 
 /* ==========================================================================
-   MODAL BUKU MENU LENGKAP: COVER -> 2-PAGE SPREAD -> COVER BELAKANG
+   MODAL BUKU MENU & BUKU DOKUMENTASI: COVER -> HALAMAN -> COVER BELAKANG
    ========================================================================== */
 
 .book-scene {
@@ -258,7 +263,7 @@ html {
   }
 }
 
-/* Lembaran halaman kanan berayun ke kiri saat klik Next */
+/* Lembaran berayun ke kiri saat klik Next */
 @keyframes sheet-swing-left {
   0% {
     opacity: 1;
@@ -277,7 +282,7 @@ html {
   }
 }
 
-/* Lembaran halaman kiri berayun ke kanan saat klik Prev */
+/* Lembaran berayun ke kanan saat klik Prev */
 @keyframes sheet-swing-right {
   0% {
     opacity: 1;
